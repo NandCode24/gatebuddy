@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from 'next/font/google';
 import './globals.css';
 
 import { BottomNav } from '@/components/BottomNav';
+import { InstallAppBanner } from '@/components/InstallAppBanner';
 import { GateBuddyProvider } from '@/context/GateBuddyContext';
 import { ThemeProvider } from '@/context/ThemeContext';
 
@@ -20,6 +21,10 @@ export const metadata: Metadata = {
   title: 'GateBuddy CS — Study & Compete',
   description:
     'Real-time GATE CS study tracker, syllabus mastery, and friend challenges powered by Neon.',
+  icons: {
+    icon: '/icon-192.png',
+    apple: '/icon-192.png',
+  },
   appleWebApp: {
     capable: true,
     statusBarStyle: 'default',
@@ -44,7 +49,10 @@ export default function RootLayout({
       <body className="min-h-full bg-[#FAF9F6] dark:bg-[#0C0D10] text-stone-900 dark:text-zinc-100 font-sans transition-colors">
         <ThemeProvider>
           <GateBuddyProvider>
-            <main className="max-w-md mx-auto min-h-screen px-4 pt-4 pb-24">{children}</main>
+            <main className="max-w-md mx-auto min-h-screen px-4 pt-4 pb-24">
+              <InstallAppBanner />
+              {children}
+            </main>
             <BottomNav />
           </GateBuddyProvider>
         </ThemeProvider>

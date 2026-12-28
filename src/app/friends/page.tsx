@@ -1,9 +1,10 @@
 'use client';
 
-import { Flame, LogOut, Moon, Sun, UserPlus } from 'lucide-react';
+import { Download, Flame, LogOut, Moon, Sun, UserPlus } from 'lucide-react';
 import { useState } from 'react';
 
 import { AuthOnboardingGate } from '@/components/AuthOnboardingGate';
+import { InstallAppModal, usePwaInstall } from '@/components/InstallAppBanner';
 import { useGateBuddy } from '@/context/GateBuddyContext';
 import { useTheme } from '@/context/ThemeContext';
 
@@ -24,6 +25,7 @@ export default function FriendsPage() {
 
   const [searchUsername, setSearchUsername] = useState('');
   const [busy, setBusy] = useState(false);
+  const { isIos, isStandalone, iosGuideOpen, setIosGuideOpen, triggerInstall } = usePwaInstall();
 
   const handleAddFriend = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -207,6 +209,24 @@ export default function FriendsPage() {
         </div>
       </section>
 
+      {/* Install App (Android & iPhone) */}
+      {!isStandalone && (
+        <section className="rounded-2xl bg-white dark:bg-[#15171C] border border-stone-200 dark:border-zinc-800 p-4 flex items-center justify-between gap-3">
+          <div>
+            <h2 className="font-bold text-sm">Install GateBuddy App</h2>
+            <p className="text-[11px] text-stone-500 dark:text-zinc-400">
+              Add to Home Screen on Android &amp; iPhone
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => void triggerInstall()}
+            className="shrink-0 inline-flex items-center gap-1.5 rounded-xl bg-stone-900 dark:bg-stone-100 text-stone-50 dark:text-stone-900 px-3.5 py-2 text-xs font-bold">
+            <Download className="w-3.5 h-3.5" /> Install
+          </button>
+        </section>
+      )}
+
       {/* Sign Out */}
       <button
         type="button"
@@ -214,6 +234,11 @@ export default function FriendsPage() {
         className="w-full flex items-center justify-center gap-2 rounded-2xl border border-stone-200 dark:border-zinc-800 bg-white dark:bg-[#15171C] py-3 text-xs font-bold text-rose-600 dark:text-rose-400">
         <LogOut className="w-4 h-4" /> Sign Out
       </button>
+      <InstallAppModal
+        open={iosGuideOpen}
+        isIos={isIos}
+        onClose={() => setIosGuideOpen(false)}
+      />
     </div>
       )}
     </AuthOnboardingGate>
